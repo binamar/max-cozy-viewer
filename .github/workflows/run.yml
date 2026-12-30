@@ -1,0 +1,16 @@
+name: run
+on:
+  push:
+    paths: ['run.js','.github/workflows/run.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i playwright@1.48.2 && npx playwright install --with-deps chromium
+      - run: node run.js
+      - run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add out && git commit -m out && git pull --rebase && git push
