@@ -10,7 +10,7 @@ const names=(await p.locator('.cm-slot').allInnerTexts()).map(s=>s.trim().split(
 const slot=i=>p.locator('.cm-slot').nth(i), part=k=>p.locator('.cm-part').nth(k);
 const picks={};
 async function scan(i){await click(slot(i));const n=await p.locator('.cm-part').count(),out=[];
- for(let k=0;k<n;k++){const t=(await part(k).innerText()).trim();if(/^none/i.test(t))continue;await click(part(k));out.push({k,t,v:await tris()})}return out}
+ for(let k=0;k<n;k++){const t=(await part(k).innerText()).trim();if(/^none|wizard/i.test(t))continue;await click(part(k));out.push({k,t,v:await tris()})}return out}
 for(const mode of ['min','max'])for(let i=0;i<names.length;i++){
  if((await slot(i).getAttribute('class')).includes('is-hidden'))continue;
  const o=await scan(i);if(!o.length)continue;o.sort((a,c)=>a.v-c.v);
